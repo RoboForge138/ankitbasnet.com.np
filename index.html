@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARAKSH ROBOTICS | Robotics Portfolio</title>
+<meta name="claude:search" content="A dark, blueprint-style portfolio website for a student robotics builder from Nepal. Visitors browse projects such as line following robots, smart glasses and an irrigation system, see skills, a gallery and contact links. Similar to an engineer or maker portfolio page.">
+<style>
+:root{--bg:#16181b;--bg2:#1e2125;--fg:#ececec;--mut:#9aa0a6;--acc:#ff7a1a;--line:#2d3136;--grid:rgba(255,122,26,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f5f2;--bg2:#fff;--fg:#1c1e21;--mut:#5d636a;--acc:#d9560a;--line:#dedbd5;--grid:rgba(217,86,10,.08);color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f5f2;--bg2:#fff;--fg:#1c1e21;--mut:#5d636a;--acc:#d9560a;--line:#dedbd5;--grid:rgba(217,86,10,.08);color-scheme:light}
+:root[data-theme="dark"]{--bg:#16181b;--bg2:#1e2125;--fg:#ececec;--mut:#9aa0a6;--acc:#ff7a1a;--line:#2d3136;--grid:rgba(255,122,26,.07);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.6}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 5vw}
+.logo{font-weight:700;letter-spacing:.12em;color:var(--acc)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:.85rem;overflow-x:auto}
+nav a:hover{color:var(--acc)}
+section{padding:70px 5vw;max-width:1100px;margin:auto}
+h2{font-size:1.5rem;margin:0 0 28px;text-transform:uppercase;letter-spacing:.1em}
+h2::before{content:"// ";color:var(--acc)}
+#home{max-width:none;min-height:88vh;display:flex;flex-direction:column;justify-content:center;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
+#home>*{max-width:1100px;width:100%;margin-left:auto;margin-right:auto}
+.tag{color:var(--acc);font-size:.85rem;letter-spacing:.2em}
+h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.05;margin:12px auto 18px}
+h1 span{color:var(--acc)}
+.lead{color:var(--mut);max-width:560px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{padding:12px 22px;border:1px solid var(--acc);color:var(--acc);font-weight:700;cursor:pointer;background:none;font-family:inherit;font-size:.9rem}
+.btn.fill{background:var(--acc);color:#16181b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:44px}
+.stat{border:1px solid var(--line);background:var(--bg2);padding:16px}
+.stat b{display:block;font-size:2rem;color:var(--acc)}
+.stat small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{border:1px solid var(--line);background:var(--bg2);padding:20px;transition:.2s}
+.card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:6px 0;color:var(--mut);font-size:.88rem}
+.badge{display:inline-block;font-size:.7rem;border:1px solid var(--acc);color:var(--acc);padding:2px 8px;margin-bottom:10px}
+.pic{height:110px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.75rem;margin-bottom:12px}
+.parts{color:var(--fg)!important}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:var(--bg2);padding:8px 14px;font-size:.88rem}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.gal div{aspect-ratio:4/3;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.75rem;background:var(--bg2)}
+.cwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.cwrap p{margin:6px 0}.cwrap span{color:var(--acc)}
+form{display:grid;gap:12px}
+input,textarea{background:var(--bg2);border:1px solid var(--line);color:var(--fg);padding:12px;font-family:inherit;font-size:.9rem;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+footer{border-top:1px solid var(--line);text-align:center;padding:36px 5vw;color:var(--mut);font-size:.85rem}
+footer q{display:block;color:var(--fg);margin-bottom:10px}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:30}
+.wa svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#home">ARAKSH ROBOTICS</a>
+<ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<section id="home">
+<div class="tag">&gt; ROBOTICS · ELECTRONICS · AUTOMATION</div>
+<h1>Building smart machines<br>from <span>Nepal.</span></h1>
+<p class="lead">I’m Ankit Basnet, a student engineer who designs robots, IoT systems and electronics with Arduino, ESP32 and AI.</p>
+<div class="btns"><a class="btn fill" href="#projects">View Projects</a><a class="btn" href="#contact">Contact Me</a></div>
+<div class="stats">
+<div class="stat"><b data-n="14" data-s="+">0</b><small>Projects completed</small></div>
+<div class="stat"><b data-n="7" data-s="">0</b><small>Featured below</small></div>
+</div>
+</section>
+
+<section id="about"><h2>About</h2>
+<p style="max-width:680px;color:var(--mut)">I’m Ankit Basnet, a robotics enthusiast and student engineer based in Nepal. I build with Arduino, ESP32 and Raspberry Pi, and I enjoy mixing electronics, code and AI to solve real problems. My full story is coming soon.</p></section>
+
+<section id="projects"><h2>Projects</h2>
+<div class="grid">
+<div class="card"><div class="pic">Photo soon</div><span class="badge">Completed</span><h3>Line Following Robot</h3><p>A robot that follows a marked path automatically.</p><p class="parts">Components: details coming soon</p></div>
+<div class="card"><div class="pic">Photo soon</div><span class="badge">Completed</span><h3>Bluetooth Controlled Car</h3><p>A car driven wirelessly from a phone.</p><p class="parts">Components: details coming soon</p></div>
+<div class="card"><div class="pic">Photo soon</div><span class="badge">Completed</span><h3>River Cleaning Machine</h3><p>A machine designed to collect waste from rivers.</p><p class="parts">Components: details coming soon</p></div>
+<div class="card"><div class="pic">Photo soon</div><span class="badge">Completed</span><h3>Smart Irrigation System</h3><p>Automated watering for crops and gardens.</p><p class="parts">Components: details coming soon</p></div>
+<div class="card"><div class="pic">Photo soon</div><span class="badge">Completed</span><h3>Smart Glasses for the Blind</h3><p>Wearable assistive glasses to help visually impaired people.</p><p class="parts">Components: details coming soon</p></div>
+<div class="card"><div class="pic">Photo soon</div><span class="badge">Completed</span><h3>Smart Glasses for Drivers</h3><p>Wearable glasses that support safer driving.</p><p class="parts">Components: details coming soon</p></div>
+<div class="card"><div class="pic">Photo soon</div><span class="badge">Completed</span><h3>Teasure</h3><p>Electronic self-defence device.</p><p class="parts">Components: 14500 3.7V battery, rocker switch, tactile switch, high-voltage generator, TP4056 charging module.</p></div>
+</div></section>
+
+<section id="skills"><h2>Skills</h2>
+<div class="chips"><span class="chip">Robotics</span><span class="chip">Arduino</span><span class="chip">ESP32</span><span class="chip">Raspberry Pi</span><span class="chip">AI</span><span class="chip">Electronics</span><span class="chip">Automation</span><span class="chip">RC Systems</span><span class="chip">IoT</span><span class="chip">C / C++</span><span class="chip">Python</span><span class="chip">3D Design</span></div></section>
+
+<section id="gallery"><h2>Gallery</h2>
+<div class="gal"><div>Photo soon</div><div>Photo soon</div><div>Photo soon</div><div>Photo soon</div><div>Photo soon</div><div>Photo soon</div></div></section>
+
+<section id="contact"><h2>Contact</h2>
+<div class="cwrap"><div>
+<p><span>Name:</span> Ankit Basnet</p>
+<p><span>Location:</span> Nepal</p>
+<p><span>Phone / WhatsApp:</span> <a href="https://wa.me/9779747408143">+977 9747408143</a></p>
+<p><span>Email:</span> <a href="mailto:ankitbasnet36@gmail.com">ankitbasnet36@gmail.com</a></p>
+<p><span>Instagram:</span> <a href="https://instagram.com/ideprojectsforsale_offical01">@ideprojectsforsale_offical01</a></p></div>
+<form id="f"><input id="n" placeholder="Your name" required><input id="e" type="email" placeholder="Your email" required><textarea id="m" rows="4" placeholder="Message" required></textarea><button class="btn fill" type="submit">Send via email</button></form></div></section>
+
+<footer><q>Build. Break. Learn. Repeat.</q>© 2026 ARAKSH ROBOTICS · Ankit Basnet</footer>
+
+<a class="wa" href="https://wa.me/9779747408143" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.100 1.300 2.400 1.500.3.1.5.1.6-.1l.9-1.100c.2-.2.4-.2.600-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.200z"/></svg></a>
+
+<script>
+document.querySelectorAll('[data-n]').forEach(function(el){
+var t=+el.dataset.n,s=el.dataset.s,c=0,step=Math.max(1,Math.ceil(t/40));
+var i=setInterval(function(){c=Math.min(t,c+step);el.textContent=c+s;if(c>=t)clearInterval(i)},40)});
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();
+var b='From: '+n.value+' ('+e.value+')\n\n'+m.value;
+location.href='mailto:ankitbasnet36@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n.value)+'&body='+encodeURIComponent(b)});
+</script>
+</body>
+</html>
